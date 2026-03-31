@@ -1,0 +1,55 @@
+.block {
+  margin-bottom: 12px;
+}
+
+.options-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.button-row.compact {
+  margin-top: 0;
+}
+
+.subscriber-list {
+  margin-top: 6px;
+}
+
+:host ::ng-deep .subscriber-list .po-checkbox-group-item {
+  margin-bottom: 2px;
+}
+
+:host ::ng-deep .subscriber-list .po-checkbox-group-item .po-checkbox-label {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.response-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-family-code);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+:host ::ng-deep .block .po-widget-title {
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .options-row {
+    align-items: stretch;
+  }
+}

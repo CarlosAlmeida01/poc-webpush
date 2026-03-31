@@ -1,0 +1,72 @@
+<po-page-default
+  p-title="Painel de envio SSE (server)"
+  p-subtitle="Envio em tempo real para clientes conectados por Server-Sent Events"
+>
+  <po-widget p-title="Resumo SSE" class="block">
+    <div class="po-row">
+      <po-info
+        class="po-md-4 po-sm-6"
+        p-label="Conexoes ativas"
+        [p-value]="activeConnections.toString()"
+      ></po-info>
+      <po-info
+        class="po-md-4 po-sm-6"
+        p-label="Status"
+        [p-value]="statusLabel"
+      ></po-info>
+      <div class="po-md-4 po-sm-12 tag-wrapper">
+        <po-tag [p-value]="statusLabel" [p-type]="statusTagType"></po-tag>
+      </div>
+    </div>
+  </po-widget>
+
+  <po-widget p-title="Compor notificacao SSE" class="block">
+    <div class="po-row">
+      <po-input
+        class="po-md-6"
+        name="sseTitle"
+        p-label="Titulo"
+        [(ngModel)]="sseTitle"
+      ></po-input>
+
+      <po-input
+        class="po-md-6"
+        name="sseBody"
+        p-label="Body"
+        [(ngModel)]="sseBody"
+      ></po-input>
+    </div>
+
+    <div class="button-row">
+      <po-button
+        p-label="Enviar SSE"
+        p-size="small"
+        p-kind="primary"
+        [p-loading]="isSending"
+        [p-disabled]="isSending"
+        (p-click)="sendSseNotification()"
+      ></po-button>
+      <po-button
+        p-label="Atualizar status"
+        p-size="small"
+        p-kind="secondary"
+        [p-loading]="loadingStatus"
+        [p-disabled]="loadingStatus"
+        (p-click)="refreshSseStatus()"
+      ></po-button>
+      <po-tag
+        [p-value]="'Conectados: ' + activeConnections"
+        [p-type]="neutralTagType"
+      ></po-tag>
+    </div>
+  </po-widget>
+
+  <po-widget p-title="Retorno da API" class="block">
+    <po-container p-title="Resposta /api/sse/notify">
+      <div class="response-content">
+        {{ notifyResult || "Nenhum envio SSE executado nesta sessao." }}
+      </div>
+    </po-container>
+    <po-info *ngIf="lastError" p-label="Ultimo erro" [p-value]="lastError"></po-info>
+  </po-widget>
+</po-page-default>

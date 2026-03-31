@@ -1,0 +1,9 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+.angular/
+client/.angular/
+client/dist/
+server/dist/
+server/data/vapid.json
+npm-debug.log*

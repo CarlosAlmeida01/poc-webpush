@@ -1,0 +1,85 @@
+<po-header
+  [p-brand]="brand"
+  [p-menu-items]="menuItems"
+  [p-actions-tools]="headerActionTools"
+></po-header>
+
+<ng-template #headerNotificationIcon>
+  <span class="header-notification-icon">
+    <i class="an an-bell header-notification-bell" aria-hidden="true"></i>
+    <span class="header-notification-counter">{{ headerBadgeText }}</span>
+  </span>
+</ng-template>
+
+<div class="layout">
+  <router-outlet></router-outlet>
+</div>
+
+<po-page-slide p-title="Central de notificacoes" #notificationsPageSlide>
+  <div class="page-slide-content">
+    <po-list-view
+      class="notifications-list"
+      [p-items]="pageSlideInboxItems"
+      [p-hide-select-all]="true"
+    >
+      <ng-template p-list-view-content-template let-item>
+        <div class="notification-card">
+          <div class="notification-header-row">
+            <span class="notification-order">{{ item.displayOrder }}</span>
+            <div class="notification-title-wrap">
+              <span class="notification-title">{{ item.title || "Sem titulo" }}</span>
+              <span class="notification-subtitle">{{ item.sourceLabel }}</span>
+            </div>
+            <po-icon
+              p-icon="an an-bell"
+              class="notification-icon notification-icon-title"
+            ></po-icon>
+          </div>
+
+          <div class="notification-body-row">
+            <po-icon
+              p-icon="an an-chat-circle-dots"
+              class="notification-icon notification-icon-message"
+            ></po-icon>
+            <span class="notification-row-body">{{ item.body || "Sem conteudo" }}</span>
+          </div>
+
+          <div class="notification-meta-row">
+            <div class="notification-pill">
+              <po-icon
+                p-icon="an an-clock"
+                class="notification-icon notification-icon-time"
+              ></po-icon>
+              <span>{{ item.receivedAtLabel }}</span>
+            </div>
+
+            <div class="notification-pill">
+              <po-icon
+                p-icon="an an-link"
+                class="notification-icon notification-icon-link"
+              ></po-icon>
+              <span class="notification-url" [title]="item.url">{{ item.displayUrl }}</span>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </po-list-view>
+  </div>
+
+  <po-page-slide-footer>
+    <po-button
+      p-label="Atualizar"
+      p-kind="secondary"
+      [p-loading]="isRefreshingInbox"
+      [p-disabled]="isRefreshingInbox || isClearingInboxInProgress"
+      (p-click)="refreshInbox()"
+    ></po-button>
+    <po-button
+      p-label="Limpar inbox"
+      [p-danger]="true"
+      [p-disabled]="!hasInboxMessages || isClearingInboxInProgress"
+      (p-click)="clearInboxFromHeader()"
+    ></po-button>
+    <po-button p-label="Fechar" p-kind="primary" (p-click)="closeNotificationsSlide()"></po-button>
+  </po-page-slide-footer>
+</po-page-slide>

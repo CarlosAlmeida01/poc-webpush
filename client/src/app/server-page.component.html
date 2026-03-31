@@ -1,0 +1,115 @@
+<po-page-default
+  p-title="Painel de envio (server)"
+  p-subtitle="Envio de Web Push para os inscritos em tempo real"
+>
+  <po-widget p-title="Resumo da operacao" class="block">
+    <div class="po-row">
+      <po-info
+        class="po-md-3 po-sm-6"
+        p-label="Inscritos"
+        [p-value]="subscribers.length.toString()"
+      ></po-info>
+      <po-info
+        class="po-md-3 po-sm-6"
+        p-label="Selecionados"
+        [p-value]="selectedCount.toString()"
+      ></po-info>
+      <po-info class="po-md-3 po-sm-6" p-label="Modo" [p-value]="modeLabel"></po-info>
+      <po-info
+        class="po-md-3 po-sm-6"
+        p-label="Status"
+        [p-value]="subscribersStatusLabel"
+      ></po-info>
+    </div>
+  </po-widget>
+
+  <po-widget p-title="Compor notificacao" class="block">
+    <div class="po-row">
+      <po-input
+        class="po-md-6"
+        name="notifyTitle"
+        p-label="Titulo"
+        [(ngModel)]="notifyTitle"
+      ></po-input>
+
+      <po-input
+        class="po-md-6"
+        name="notifyBody"
+        p-label="Body"
+        [(ngModel)]="notifyBody"
+      ></po-input>
+    </div>
+
+    <div class="button-row">
+      <po-button
+        p-label="Enviar push"
+        p-size="small"
+        p-kind="primary"
+        [p-loading]="isSending"
+        [p-disabled]="!canSendPush"
+        (p-click)="sendPush()"
+      ></po-button>
+      <po-tag [p-value]="subscribersStatusLabel" [p-type]="subscribersStatusTagType"></po-tag>
+      <po-tag
+        [p-value]="'Destinos: ' + targetCount"
+        [p-type]="neutralTagType"
+      ></po-tag>
+    </div>
+  </po-widget>
+
+  <po-widget p-title="Destinatarios" class="block">
+    <div class="options-row">
+      <div class="button-row compact">
+        <po-checkbox
+          name="useSelectedTargets"
+          p-label="Enviar apenas para selecionados"
+          [(ngModel)]="useSelectedTargets"
+        ></po-checkbox>
+        <po-button
+          p-label="Atualizar lista"
+          p-size="small"
+          [p-disabled]="loadingSubscribers"
+          (p-click)="refreshSubscribers()"
+        ></po-button>
+        <po-button
+          p-label="Selecionar todos"
+          p-size="small"
+          [p-disabled]="!subscribers.length"
+          (p-click)="selectAllSubscribers()"
+        ></po-button>
+        <po-button
+          p-label="Limpar selecao"
+          p-size="small"
+          [p-disabled]="!selectedCount"
+          (p-click)="clearSelectedSubscribers()"
+        ></po-button>
+      </div>
+    </div>
+
+    <po-checkbox-group
+      *ngIf="subscriberOptions.length"
+      class="subscriber-list"
+      name="subscribers"
+      p-label="Lista de destinatarios"
+      [p-columns]="1"
+      [p-options]="subscriberOptions"
+      [ngModel]="selectedEndpointsModel"
+      (ngModelChange)="onSelectedEndpointsChange($event)"
+    ></po-checkbox-group>
+
+    <po-info
+      *ngIf="!loadingSubscribers && !subscriberOptions.length"
+      p-label="Inscritos"
+      p-value="Nenhum inscrito ainda."
+    ></po-info>
+  </po-widget>
+
+  <po-widget p-title="Retorno da API" class="block">
+    <po-container p-title="Resposta /api/notify">
+      <div class="response-content">
+        {{ notifyResult || "Nenhum envio executado nesta sessao." }}
+      </div>
+    </po-container>
+    <po-info *ngIf="lastError" p-label="Ultimo erro" [p-value]="lastError"></po-info>
+  </po-widget>
+</po-page-default>

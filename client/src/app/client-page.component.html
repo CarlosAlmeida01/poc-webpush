@@ -1,0 +1,61 @@
+<po-page-default
+  p-title="Cliente"
+  p-subtitle="Permissao e inscricao de notificacoes Web Push"
+>
+  <po-widget p-title="Controle de notificacoes" class="block">
+    <div class="status-grid">
+      <div class="status-item">
+        <span class="status-label">Permissao</span>
+        <po-tag [p-value]="permissionLabel" [p-type]="permissionTagType"></po-tag>
+      </div>
+
+      <div class="status-item">
+        <span class="status-label">Service Worker</span>
+        <po-tag [p-value]="serviceWorkerLabel" [p-type]="serviceWorkerTagType"></po-tag>
+      </div>
+
+      <div class="status-item">
+        <span class="status-label">Inscricao</span>
+        <po-tag [p-value]="subscriptionLabel" [p-type]="subscriptionTagType"></po-tag>
+      </div>
+    </div>
+
+    <po-container p-title="Endpoint atual" class="endpoint-box">
+      <div class="endpoint-content">
+        {{ subscriptionEndpoint || "Nenhum endpoint ativo." }}
+      </div>
+    </po-container>
+
+    <div class="button-row">
+      <po-button
+        p-label="Permitir notificacoes"
+        p-size="small"
+        p-kind="secondary"
+        [p-disabled]="permission === 'granted'"
+        (p-click)="allowNotifications()"
+      ></po-button>
+
+      <po-button
+        p-label="Inscrever"
+        p-size="small"
+        p-kind="primary"
+        [p-disabled]="permission !== 'granted' || isSubscribed"
+        (p-click)="subscribe()"
+      ></po-button>
+
+      <po-button
+        p-label="Cancelar inscricao"
+        p-size="small"
+        [p-danger]="true"
+        [p-disabled]="!isSubscribed"
+        (p-click)="unsubscribe()"
+      ></po-button>
+    </div>
+
+    <po-info
+      class="error-info"
+      p-label="Ultimo erro"
+      [p-value]="lastError || '-'"
+    ></po-info>
+  </po-widget>
+</po-page-default>

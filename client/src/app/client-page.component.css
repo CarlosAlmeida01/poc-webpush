@@ -1,0 +1,58 @@
+.block {
+  margin-bottom: 12px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.status-item {
+  border: 1px solid var(--color-neutral-light-20);
+  border-radius: 8px;
+  background: var(--color-neutral-light-00);
+  padding: 8px 10px;
+}
+
+.status-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-neutral-mid-60);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.endpoint-box {
+  margin-top: 10px;
+}
+
+.endpoint-content {
+  font-family: var(--font-family-code);
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.error-info {
+  margin-top: 12px;
+}
+
+:host ::ng-deep .block .po-widget-title {
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+}
